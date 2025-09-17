@@ -45,12 +45,13 @@ yarn dev
 
 ## 🎮 How to Play
 
-1. 💵 You start with 120 money units
-2. ❤️ Your base has 20 health points
+1. 💵 You start with 100 money units
+2. ❤️ Your base has 15 health points
 3. 🏹 Click on the Arrow Tower button and then click on a grass tile to place a tower
 4. 🌊 Start the wave when you're ready
 5. 🏆 Survive all 10 waves to win!
 6. ⏩ Use the speed control to adjust game speed
+7. 💰 Strategic tower placement is crucial - you'll need to buy towers for each wave to win!
 
 ## 🛠️ Technologies Used
 

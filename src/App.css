@@ -167,6 +167,16 @@
     background-color: #8BC34A !important;
 }
 
+/* Tower placement range preview - highlight cells within range */
+.cell.in-range {
+    background-color: rgba(33, 150, 243, 0.4) !important;
+    border: 1px solid rgba(33, 150, 243, 0.8);
+}
+
+.cell.in-range:hover {
+    background-color: rgba(33, 150, 243, 0.6) !important;
+}
+
 /* Tower Styles */
 .tower {
     position: absolute;

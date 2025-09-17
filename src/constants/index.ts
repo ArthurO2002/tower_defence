@@ -96,37 +96,37 @@ export const TOWER_TYPES: TowerType[] = [
     {
         type: 'arrow',
         name: 'Arrow Tower',
-        cost: 40, // Reduced from 50 to make more affordable
+        cost: 50, // Increased back to original cost to make the game harder
         range: 3,
-        damage: 18, // Increased from 15 to help deal with higher HP enemies
-        fireRate: 1.5, // shots per second
+        damage: 10, // Reduced back to original damage to make the game harder
+        fireRate: 0.8, // shots per second (slightly reduced)
         description: 'Basic archer tower with good range'
     }
 ];
 
-// Reworked wave scaling system - progressive difficulty with balanced economy
+// Enhanced wave scaling system - more challenging progression to encourage tower purchases
 export const WAVES: Wave[] = Array.from({ length: TOTAL_WAVES }, (_, i) => {
     const waveNumber = i + 1;
 
-    // Progressive enemy count: starts at 8, increases by 2-3 each wave
-    const enemyCount = Math.min(8 + Math.floor(i * 2.2), 25);
+    // Progressive enemy count: starts at 10, increases more rapidly
+    const enemyCount = Math.min(10 + Math.floor(i * 2.5), 30);
 
-    // Progressive health scaling: ~25% increase each wave (more challenging than before)
-    // Wave 1: 25 HP, Wave 2: 31 HP, Wave 3: 39 HP, Wave 4: 49 HP, etc.
-    const baseHealth = 25;
-    const healthMultiplier = Math.pow(1.25, i); // 25% increase per wave
+    // Steeper health scaling: ~30% increase each wave
+    // Wave 1: 30 HP, Wave 2: 39 HP, Wave 3: 51 HP, Wave 4: 66 HP, etc.
+    const baseHealth = 30;
+    const healthMultiplier = Math.pow(1.3, i); // 30% increase per wave
     const enemyHealth = Math.round(baseHealth * healthMultiplier);
 
-    // Slight speed increase every few waves to keep it challenging
-    const enemySpeed = 1 + Math.floor(i / 3) * 0.15; // Speed increases every 3 waves
+    // More frequent speed increases to make later waves more challenging
+    const enemySpeed = 1 + Math.floor(i / 2) * 0.15; // Speed increases every 2 waves
 
-    // Spawn interval decreases slightly each wave (enemies spawn faster)
-    const spawnInterval = Math.max(1800 - i * 80, 800); // Start at 1.8s, min 0.8s
+    // Enemies spawn faster in each wave
+    const spawnInterval = Math.max(1600 - i * 100, 700); // Start at 1.6s, min 0.7s
 
-    // Bounty system: scaled to ensure players can afford 1-2 towers per wave
-    // Base bounty increases with wave difficulty to maintain economy balance
-    const baseBounty = 8 + Math.floor(i * 1.5); // More money for harder enemies
-    const bounty = Math.round(baseBounty * (1 + i * 0.1)); // Additional scaling
+    // Reduced bounty system: forces players to be more strategic with tower purchases
+    // Players should need to save money between waves for more expensive towers
+    const baseBounty = 6 + Math.floor(i * 1.2); // Less money per enemy
+    const bounty = Math.round(baseBounty * (1 + i * 0.08)); // Reduced scaling
 
     return {
         waveNumber,

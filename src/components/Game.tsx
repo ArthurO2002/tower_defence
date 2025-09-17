@@ -28,10 +28,10 @@ const Game: React.FC = () => {
     }, []);
 
     const [gameState, setGameState] = useState<GameState>({
-        money: 120, // Increased starting money to account for more expensive early waves
-        health: 20,
-        maxHealth: 20,
-        currentWave: 1,
+        money: 100, // Reduced starting money to make early game more challenging
+        health: 15, // Reduced starting health to increase difficulty
+        maxHealth: 15, // Reduced max health to match starting health
+        currentWave: 0,
         isWaveActive: false,
         isGameOver: false,
         isVictory: false,
@@ -246,18 +246,26 @@ const Game: React.FC = () => {
                     isVictory: true
                 }));
             } else {
-                // Wave completed - give bonus money for completing wave
-                const bonusMoney = 20 + gameState.currentWave * 5; // Bonus increases with wave number
+                // Wave completed - give bonus money for completing wave (reduced to make game harder)
+                const bonusMoney = 15 + gameState.currentWave * 3; // Reduced bonus to force strategic tower purchases
                 setGameState(prev => ({
                     ...prev,
                     isWaveActive: false,
-                    money: prev.money + bonusMoney
+                    money: prev.money + bonusMoney,
                 }));
             }
         }
 
         gameLoopRef.current = requestAnimationFrame(gameLoop);
     }, [gameState.isWaveActive, gameState.currentWave, gameState.isGameOver, gameState.isVictory, gameState.gameSpeedMultiplier, enemies, towers]);
+
+    useEffect(() => {
+        if(!gameState.isWaveActive)
+            setGameState(prev => ({
+                ...prev,
+                currentWave: gameState.currentWave + 1,
+            }));
+    }, [gameState.isWaveActive]);
 
     // Start game loop
     useEffect(() => {
@@ -311,24 +319,22 @@ const Game: React.FC = () => {
         });
     };
 
+    // Start wave function - implements forced sequential wave progression
+    // 1. Player can only start Wave 2 after finishing Wave 1 by pressing the Start Wave button
+    // 2. Wave number is incremented when a wave is completed (in wave completion logic)
+    // 3. Player cannot manually change or skip wave numbers
+    // 4. This pattern continues until Wave 10 or Game Over
     const startWave = () => {
         if (gameState.isWaveActive || gameState.isGameOver || gameState.isVictory) return;
 
+        // Simply set the wave to active - wave number is already incremented when a wave is completed
         setGameState(prev => ({ ...prev, isWaveActive: true }));
+        
         waveSpawnRef.current = {
             enemiesSpawned: 0,
             lastSpawnTime: performance.now(),
             isSpawning: true
         };
-    };
-
-    const nextWave = () => {
-        if (gameState.currentWave < WAVES.length) {
-            setGameState(prev => ({
-                ...prev,
-                currentWave: prev.currentWave + 1
-            }));
-        }
     };
 
     // Toggle game speed between normal (1x) and fast (2x)
@@ -344,7 +350,7 @@ const Game: React.FC = () => {
             money: 120, // Updated starting money
             health: 20,
             maxHealth: 20,
-            currentWave: 1,
+            currentWave: 0,
             isWaveActive: false,
             isGameOver: false,
             isVictory: false,
@@ -373,7 +379,6 @@ const Game: React.FC = () => {
             <HUD
                 gameState={gameState}
                 onStartWave={startWave}
-                onNextWave={nextWave}
                 onRestart={restartGame}
                 onToggleSpeed={toggleGameSpeed}
             />

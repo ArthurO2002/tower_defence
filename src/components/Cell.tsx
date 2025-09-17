@@ -5,6 +5,7 @@ import { Cell as CellType, Tower as TowerType } from '../types';
 interface CellProps {
     cell: CellType;
     isSelected: boolean;
+    inRange?: boolean; // New prop to indicate if cell is in range of tower being placed
     onClick: () => void;
     onTowerMouseEnter?: (tower: TowerType) => void;
     onTowerMouseLeave?: () => void;
@@ -15,6 +16,7 @@ interface CellProps {
 const Cell: React.FC<CellProps> = ({
                                        cell,
                                        isSelected,
+                                       inRange = false,
                                        onClick,
                                        onTowerMouseEnter,
                                        onTowerMouseLeave,
@@ -22,10 +24,15 @@ const Cell: React.FC<CellProps> = ({
                                        onCellMouseLeave
                                    }) => {
     const canPlace = isSelected && cell.type === 'grass' && !cell.tower;
+    
+    // Apply in-range class for tower placement range preview
+    // This highlights grass cells that fall within the tower's shooting range
+    // as part of the tower placement range preview feature
+    const inRangeClass = inRange && cell.type === 'grass' && !cell.tower ? 'in-range' : '';
 
     return (
         <div
-            className={`cell ${cell.type} ${canPlace ? 'can-place' : ''}`}
+            className={`cell ${cell.type} ${canPlace ? 'can-place' : ''} ${inRangeClass}`}
             onClick={onClick}
             onMouseEnter={onCellMouseEnter}
             onMouseLeave={onCellMouseLeave}

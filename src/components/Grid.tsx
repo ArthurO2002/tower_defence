@@ -6,6 +6,7 @@ import TowerRangeIndicator from './TowerRangeIndicator';
 import TowerRangePreview from './TowerRangePreview';
 import { Cell as CellType, Tower, Enemy as EnemyType, Projectile as ProjectileType } from '../types';
 import { TOWER_TYPES } from '../constants';
+import { distance } from '../utils';
 
 interface GridProps {
     grid: CellType[][];
@@ -49,6 +50,21 @@ const Grid: React.FC<GridProps> = ({
     const selectedTowerData = selectedTowerType
         ? TOWER_TYPES.find(t => t.type === selectedTowerType)
         : null;
+        
+    // Function to check if a cell is within range of the hovered cell for tower placement
+    // This implements the tower placement range preview highlighting
+    const isCellInRange = (cellX: number, cellY: number): boolean => {
+        if (!hoveredCell || !selectedTowerData) return false;
+        
+        // Calculate distance between hovered cell and this cell
+        const cellDistance = distance(
+            { x: hoveredCell.x, y: hoveredCell.y },
+            { x: cellX, y: cellY }
+        );
+        
+        // Cell is in range if distance is less than or equal to tower range
+        return cellDistance <= selectedTowerData.range;
+    };
 
     return (
         <div className="grid-container">
@@ -59,6 +75,7 @@ const Grid: React.FC<GridProps> = ({
                             key={`${x}-${y}`}
                             cell={cell}
                             isSelected={selectedTowerType !== null}
+                            inRange={isCellInRange(x, y)} // Pass whether cell is in range of tower being placed
                             onClick={() => onCellClick(x, y)}
                             onTowerMouseEnter={handleTowerMouseEnter}
                             onTowerMouseLeave={handleTowerMouseLeave}
@@ -77,7 +94,8 @@ const Grid: React.FC<GridProps> = ({
                     />
                 )}
 
-                {/* Tower placement range preview - show when hovering over valid placement cell */}
+                {/* Tower placement range preview - now using cell highlighting instead of circle
+                    We're keeping the circle as a fallback/additional visual indicator */}
                 {hoveredCell && selectedTowerData && (
                     <TowerRangePreview
                         position={hoveredCell}

@@ -5,14 +5,12 @@ import { TOTAL_WAVES } from '../constants';
 interface HUDProps {
     gameState: GameState;
     onStartWave: () => void;
-    onNextWave: () => void;
     onRestart: () => void;
     onToggleSpeed: () => void;
 }
 
-const HUD: React.FC<HUDProps> = ({ gameState, onStartWave, onNextWave, onRestart, onToggleSpeed }) => {
+const HUD: React.FC<HUDProps> = ({ gameState, onStartWave, onRestart, onToggleSpeed }) => {
     const canStartWave = !gameState.isWaveActive && !gameState.isGameOver && !gameState.isVictory;
-    const canNextWave = !gameState.isWaveActive && gameState.currentWave < TOTAL_WAVES && !gameState.isGameOver && !gameState.isVictory;
 
     return (
         <div className="hud">
@@ -38,15 +36,6 @@ const HUD: React.FC<HUDProps> = ({ gameState, onStartWave, onNextWave, onRestart
                         onClick={onStartWave}
                     >
                         Start Wave {gameState.currentWave}
-                    </button>
-                )}
-
-                {canNextWave && (
-                    <button
-                        className="btn btn-secondary"
-                        onClick={onNextWave}
-                    >
-                        Next Wave
                     </button>
                 )}
 
