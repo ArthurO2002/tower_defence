@@ -1,69 +1,81 @@
-# React + TypeScript + Vite
+# 🏰 Tower Defense Game 🏰
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A classic tower defense game built with React and TypeScript where you strategically place towers to defend against waves of enemies!
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🎮 Interactive grid-based gameplay
+- 🔄 10 progressively challenging enemy waves
+- 🏹 Strategic tower placement with range visualization
+- 💰 Resource management system (money)
+- ❤️ Health tracking system
+- ⚡ Adjustable game speed
+- 🛣️ Predefined enemy path with multiple turns
 
-## Expanding the ESLint configuration
+## 🚀 Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- 📦 Node.js (v14 or higher)
+- 📦 npm or yarn
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Clone the repository:
+```bash
+git clone https://github.com/yourusername/tower-defence-last.git
+cd tower-defence-last
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Install dependencies:
+```bash
+npm install
+# or
+yarn install
 ```
+
+3. Start the development server:
+```bash
+npm run dev
+# or
+yarn dev
+```
+
+4. 🌐 Open your browser and navigate to `http://localhost:5173`
+
+## 🎮 How to Play
+
+1. 💵 You start with 120 money units
+2. ❤️ Your base has 20 health points
+3. 🏹 Click on the Arrow Tower button and then click on a grass tile to place a tower
+4. 🌊 Start the wave when you're ready
+5. 🏆 Survive all 10 waves to win!
+6. ⏩ Use the speed control to adjust game speed
+
+## 🛠️ Technologies Used
+
+- ⚛️ React
+- 📘 TypeScript
+- ⚡ Vite
+- 🎨 CSS for styling
+
+## 🧩 Game Components
+
+- **Grid**: 50x50 cell game board
+- **Towers**: Defensive structures that shoot projectiles at enemies
+- **Enemies**: Units that follow a predefined path to your base
+- **Projectiles**: Fired by towers to damage enemies
+- **Waves**: 10 waves with increasing difficulty
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to open issues or submit pull requests.
+
+## 📝 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🙏 Acknowledgements
+
+- Built with Vite's React TypeScript template
+- Inspired by classic tower defense games
